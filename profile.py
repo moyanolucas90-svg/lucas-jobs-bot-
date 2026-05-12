@@ -1,0 +1,25 @@
+PROFILE = {
+    "skills": [
+        "active directory", "entra id", "intune", "jamf",
+        "microsoft 365", "google workspace",
+        "cisco meraki", "networking", "firewall", "vpn", "dns",
+        "windows", "linux", "macos",
+        "help desk", "service desk", "it support", "helpdesk",
+        "structured cabling",
+        "python", "java",
+        "beyondtrust", "freshservice", "genetec",
+        "webex", "teams",
+        "unifi", "hikvision", "yealink", "eset", "kaspersky",
+        "english", "español",
+    ],
+    "seniority": "senior",
+    "years_experience": 10,
+    "job_titles": [
+        "help desk analyst",
+        "it support specialist",
+        "service desk analyst",
+        "system administrator",
+        "network administrator",
+        "technical support",
+    ],
+}
