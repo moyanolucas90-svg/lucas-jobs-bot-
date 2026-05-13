@@ -92,23 +92,7 @@ HYBRID_WORDS = {"híbrido", "hibrido", "presencial", "ir a la oficina", "en la o
 
 ALLOWED_ZONES = {
     "argentina", "latin america", "latinoamérica", "latinoamerica",
-    "chile", "uruguay", "colombia", "perú", "peru", "méxico", "mexico",
-    "chile", "brasil", "brazil",
-    "costa rica", "panamá", "panama", "ecuador", "bolivia", "paraguay",
-    "venezuela", "guatemala", "honduras", "el salvador", "nicaragua",
-    "república dominicana", "republica dominicana", "dominican republic",
-    "puerto rico",
     "américa latina", "america latina",
-}
-
-BLOCKED_ZONES = {
-    "united states", "usa", "ee.uu.", "estados unidos",
-    "canada", "canadá",
-    "united kingdom", "uk", "england", "inglaterra", "reino unido",
-    "europe", "europa", "spain", "españa", "germany", "alemania",
-    "france", "francia", "italy", "italia", "netherlands", "países bajos",
-    "australia", "new zealand", "japan", "japón",
-    "china", "india", "singapore",
 }
 
 
@@ -133,9 +117,7 @@ def filter_jobs(jobs: list[dict]) -> list[dict]:
         if has_portuguese or has_french or has_hybrid or is_brazil:
             continue
 
-        is_allowed_zone = any(z in location for z in ALLOWED_ZONES)
-        is_blocked_zone = any(z in location for z in BLOCKED_ZONES)
-        if is_blocked_zone and not is_allowed_zone:
+        if location and not any(z in location for z in ALLOWED_ZONES):
             continue
 
         work_remote = job.get("workRemoteAllowed")
